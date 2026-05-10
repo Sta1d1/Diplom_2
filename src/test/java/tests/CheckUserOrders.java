@@ -3,7 +3,6 @@ package tests;
 import handles.CrudOrders;
 import handles.CrudUser;
 import handles.LoginUser;
-import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,7 +14,7 @@ import java.util.List;
 
 import static org.hamcrest.Matchers.*;
 
-public class CheckUserOrders {
+public class CheckUserOrders extends BaseTest {
     String userLogin;
     String userPassword;
     String userEmail;
@@ -27,7 +26,6 @@ public class CheckUserOrders {
     @BeforeEach
     public void setUp() {
         long stamp = new Date().getTime();
-        RestAssured.baseURI = "https://stellarburgers.education-services.ru";
         userLogin = "TestLogin" + stamp;
         userPassword = "TestPass" + stamp;
         userEmail = "test" + stamp + "@yandex.ru";
